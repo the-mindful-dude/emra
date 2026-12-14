@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">A self-contained EMRA cluster on a local network</title>
+  <desc id="desc">A coordinator and paired devices communicate inside a local network boundary. An Internet cloud is outside the boundary and is not on the path between devices.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#192b40"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#020617" flood-opacity=".3"/></filter></defs>
+  <rect width="960" height="440" rx="26" fill="url(#bg)"/>
+  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+    <text x="42" y="48" fill="#e6eef8" font-size="17" font-weight="700" letter-spacing="1.4">LOCAL FIRST · NO INTERNET PATH REQUIRED</text>
+    <text x="42" y="75" fill="#9fb2c8" font-size="13">Pair once, authenticate each device, and communicate directly within the local network.</text>
+    <rect x="38" y="105" width="710" height="285" rx="24" fill="#14283a" stroke="#3b6b7b" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="58" y="119" width="145" height="26" rx="13" fill="#1f4c53"/><text x="130" y="137" text-anchor="middle" fill="#a6efe3" font-size="11" font-weight="700">TRUSTED LOCAL LAN</text>
+    <g filter="url(#shadow)">
+      <rect x="285" y="154" width="210" height="115" rx="18" fill="#20374e" stroke="#60a5fa"/>
+      <rect x="348" y="174" width="84" height="48" rx="7" fill="#132638" stroke="#8bbcf3" stroke-width="2"/><rect x="357" y="182" width="66" height="31" rx="3" fill="#2c5a75"/>
+      <path d="M338 233h104l-12 8h-80z" fill="#7195b8"/>
+      <text x="390" y="252" text-anchor="middle" fill="#e8f1fb" font-size="14" font-weight="700">Coordinator</text>
+      <text x="390" y="287" text-anchor="middle" fill="#9fb2c8" font-size="11">Local control point</text>
+      <rect x="84" y="300" width="160" height="66" rx="14" fill="#1b3d45" stroke="#2dd4bf"/><rect x="100" y="315" width="25" height="35" rx="5" fill="#2c6d6b"/><circle cx="112" cy="344" r="2" fill="#a5f3e7"/>
+      <text x="137" y="326" fill="#e7f8f5" font-size="13" font-weight="700">Phone</text><text x="137" y="345" fill="#9fc8c6" font-size="10">Paired worker</text>
+      <rect x="300" y="300" width="180" height="66" rx="14" fill="#253b5a" stroke="#60a5fa"/><rect x="316" y="315" width="26" height="35" rx="5" fill="#345d8a"/>
+      <text x="355" y="326" fill="#e7f0fb" font-size="13" font-weight="700">Tablet</text><text x="355" y="345" fill="#adc7e3" font-size="10">Paired worker</text>
+      <rect x="536" y="300" width="180" height="66" rx="14" fill="#393252" stroke="#a78bfa"/><rect x="552" y="315" width="26" height="35" rx="5" fill="#594a80"/>
+      <text x="591" y="326" fill="#f0ecfb" font-size="13" font-weight="700">Desktop</text><text x="591" y="345" fill="#c5b9e0" font-size="10">Paired worker</text>
+    </g>
+    <g fill="none" stroke="#5c819c" stroke-width="2.5" stroke-linecap="round"><path d="M390 269 C390 283 164 276 164 300"/><path d="M390 269 V300"/><path d="M390 269 C390 283 626 276 626 300"/></g>
+    <g fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 8"><path d="M390 269 C390 283 164 276 164 300"/><path d="M390 269 V300"/><path d="M390 269 C390 283 626 276 626 300"/></g>
+    <circle r="5" fill="#5eead4"><animateMotion dur="3.4s" repeatCount="indefinite" path="M390 269 C390 283 164 276 164 300"/></circle>
+    <circle r="5" fill="#93c5fd"><animateMotion dur="3.9s" begin=".7s" repeatCount="indefinite" path="M390 269 V300"/></circle>
+    <circle r="5" fill="#c4b5fd"><animateMotion dur="4.3s" begin="1.2s" repeatCount="indefinite" path="M390 269 C390 283 626 276 626 300"/></circle>
+    <path d="M810 207c-23 0-41-17-41-38 0-18 13-33 31-37 8-25 31-42 58-42 34 0 61 26 63 59 18 3 31 18 31 36 0 20-17 36-39 36h-103z" fill="#28364a" stroke="#66758a" stroke-width="2"/>
+    <text x="863" y="162" text-anchor="middle" fill="#aeb9c8" font-size="15" font-weight="700">Internet</text><text x="863" y="183" text-anchor="middle" fill="#8293a8" font-size="11">Not required</text>
+    <path d="M812 113l100 100M912 113L812 213" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+    <path d="M750 245h35" stroke="#51677e" stroke-width="2" stroke-dasharray="4 5"/>
+    <text x="863" y="268" text-anchor="middle" fill="#7890a9" font-size="10">Optional future</text><text x="863" y="283" text-anchor="middle" fill="#7890a9" font-size="10">remote extension</text>
+    <text x="42" y="419" fill="#7890a9" font-size="10">Local reachability still depends on Wi-Fi client isolation, firewall rules, and devices sharing a reachable network.</text>
+  </g>
+</svg>
