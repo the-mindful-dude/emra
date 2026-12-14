@@ -1,9 +1,6 @@
 [workspace]
 resolver = "3"
-members = [
-    "crates/*",
-    "apps/desktop/src-tauri",
-]
+# Register crate and desktop-host members when their Cargo.toml files are created.
 
 [workspace.package]
 version = "0.1.0"
