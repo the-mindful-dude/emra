@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Adaptive workload allocation under user policy and device safety limits</title>
+  <desc id="desc">Three workload profiles provide different concurrency budgets. A safety controller limits allocations according to battery, thermal, and memory conditions.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#1b2d41"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#020617" flood-opacity=".28"/></filter></defs>
+  <rect width="960" height="420" rx="26" fill="url(#bg)"/>
+  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+    <text x="42" y="47" fill="#e6eef8" font-size="17" font-weight="700" letter-spacing="1.4">PERFORMANCE IS A RESOURCE POLICY</text>
+    <text x="42" y="73" fill="#9fb2c8" font-size="13">The selected profile changes task budgets and concurrency; device safety limits always take precedence.</text>
+    <g filter="url(#shadow)"><rect x="42" y="110" width="270" height="230" rx="18" fill="#1b3c3c" stroke="#2dd4bf"/><rect x="345" y="110" width="270" height="230" rx="18" fill="#203a59" stroke="#60a5fa"/><rect x="648" y="110" width="270" height="230" rx="18" fill="#3a3156" stroke="#a78bfa"/></g>
+    <text x="177" y="146" text-anchor="middle" fill="#e3fbf6" font-size="17" font-weight="700">Efficiency</text><text x="480" y="146" text-anchor="middle" fill="#e8f1fb" font-size="17" font-weight="700">Balanced</text><text x="783" y="146" text-anchor="middle" fill="#f0ebff" font-size="17" font-weight="700">Throughput</text>
+    <text x="177" y="168" text-anchor="middle" fill="#a6d7d0" font-size="11">Protect responsiveness</text><text x="480" y="168" text-anchor="middle" fill="#b3cbe4" font-size="11">Use available capacity</text><text x="783" y="168" text-anchor="middle" fill="#cbbfe7" font-size="11">Increase concurrency</text>
+    <g fill="#122b34">
+      <rect x="76" y="204" width="202" height="17" rx="8"/><rect x="76" y="237" width="202" height="17" rx="8"/><rect x="76" y="270" width="202" height="17" rx="8"/>
+      <rect x="379" y="204" width="202" height="17" rx="8"/><rect x="379" y="237" width="202" height="17" rx="8"/><rect x="379" y="270" width="202" height="17" rx="8"/>
+      <rect x="682" y="204" width="202" height="17" rx="8"/><rect x="682" y="237" width="202" height="17" rx="8"/><rect x="682" y="270" width="202" height="17" rx="8"/>
+    </g>
+    <g><rect x="76" y="204" width="58" height="17" rx="8" fill="#2dd4bf"/><rect x="76" y="237" width="82" height="17" rx="8" fill="#2dd4bf"/><rect x="76" y="270" width="44" height="17" rx="8" fill="#2dd4bf"/>
+      <rect x="379" y="204" width="118" height="17" rx="8" fill="#60a5fa"/><rect x="379" y="237" width="139" height="17" rx="8" fill="#60a5fa"/><rect x="379" y="270" width="106" height="17" rx="8" fill="#60a5fa"/>
+      <rect x="682" y="204" width="176" height="17" rx="8" fill="#a78bfa"/><rect x="682" y="237" width="190" height="17" rx="8" fill="#a78bfa"/><rect x="682" y="270" width="162" height="17" rx="8" fill="#a78bfa"/>
+      <rect x="76" y="204" width="58" height="17" rx="8" fill="#2dd4bf"><animate attributeName="width" values="44;68;44" dur="4s" repeatCount="indefinite"/></rect>
+      <rect x="379" y="237" width="139" height="17" rx="8" fill="#60a5fa"><animate attributeName="width" values="116;158;116" dur="4.6s" repeatCount="indefinite"/></rect>
+      <rect x="682" y="270" width="162" height="17" rx="8" fill="#a78bfa"><animate attributeName="width" values="142;188;142" dur="3.8s" repeatCount="indefinite"/></rect>
+    </g>
+    <g fill="#a8bbcf" font-size="10"><text x="76" y="307">CPU budget</text><text x="76" y="323">Task concurrency</text><text x="379" y="307">CPU budget</text><text x="379" y="323">Task concurrency</text><text x="682" y="307">CPU budget</text><text x="682" y="323">Task concurrency</text></g>
+    <rect x="42" y="359" width="876" height="42" rx="12" fill="#29364b" stroke="#e0a64b"/>
+    <path d="M67 371l11 20H56z" fill="none" stroke="#f5c56d" stroke-width="2"/><path d="M67 377v6M67 386v1" stroke="#f5c56d" stroke-width="2" stroke-linecap="round"/>
+    <text x="91" y="385" fill="#f8e5bd" font-size="12" font-weight="700">Safety limits override every profile</text><text x="470" y="385" fill="#b7c3d2" font-size="11">Thermal state · Battery · Memory reserve · Worker policy</text>
+  </g>
+</svg>
