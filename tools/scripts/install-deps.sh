@@ -120,8 +120,17 @@ require_curl() {
 install_pnpm() {
   require_curl || return 1
   mkdir -p "$PNPM_HOME"
-  curl -fsSL https://get.pnpm.io/install.sh |
-    env PNPM_HOME="$PNPM_HOME" PNPM_VERSION="$PNPM_VERSION" SHELL="${SHELL:-/bin/bash}" sh -
+  local installer_dir
+  installer_dir="$(mktemp -d)"
+  if ! (
+    cd -- "$installer_dir"
+    curl -fsSL https://get.pnpm.io/install.sh |
+      env PNPM_HOME="$PNPM_HOME" PNPM_VERSION="$PNPM_VERSION" SHELL="${SHELL:-/bin/bash}" sh -
+  ); then
+    rm -rf "$installer_dir"
+    return 1
+  fi
+  rm -rf "$installer_dir"
 }
 
 install_rustup() {

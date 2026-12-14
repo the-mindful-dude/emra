@@ -41,6 +41,7 @@ Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Deb
 - Open a new terminal after first-time installation so the shell PATH changes written by pnpm and rustup are loaded.
 - Uses repository pins rather than silently selecting whatever version is latest.
 - Prompts before making changes unless `--yes` is supplied.
+- Runs the pnpm bootstrap from a temporary directory outside the checkout, so it cannot create or alter repository lockfiles.
 - Does not run a system-wide package upgrade.
 - Uses `sudo` only for applicable system package installation.
 - `--check` and `--dry-run` never install or modify tools.
