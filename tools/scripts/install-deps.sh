@@ -150,16 +150,27 @@ install_rust_components() {
   rustup component add rustfmt clippy --toolchain "$RUST_TOOLCHAIN"
 }
 
+installed_pnpm_version() {
+  local probe_dir version
+  probe_dir="$(mktemp -d)"
+  if ! version="$(cd -- "$probe_dir" && pnpm --version 2>/dev/null)"; then
+    rm -rf "$probe_dir"
+    return 1
+  fi
+  rm -rf "$probe_dir"
+  printf '%s\n' "$version"
+}
+
 ensure_pnpm() {
   local installed
-  installed="$(pnpm --version 2>/dev/null || true)"
+  installed="$(installed_pnpm_version || true)"
   if [[ "$installed" == "$PNPM_VERSION" ]]; then
     ok "pnpm $PNPM_VERSION"
     return
   fi
 
   approve_and_run "pnpm $PNPM_VERSION" install_pnpm
-  installed="$(pnpm --version 2>/dev/null || true)"
+  installed="$(installed_pnpm_version || true)"
   if [[ "$installed" == "$PNPM_VERSION" ]]; then
     ok "pnpm $PNPM_VERSION is available."
   elif (( ! CHECK_ONLY && ! DRY_RUN && ! MISSING )); then
