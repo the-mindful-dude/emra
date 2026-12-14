@@ -72,7 +72,7 @@ RUST_TOOLCHAIN="$(sed -nE 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"([^"]
 
 readonly PNPM_HOME="${PNPM_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/pnpm}"
 export PNPM_HOME
-export PATH="${PNPM_HOME}:$HOME/.cargo/bin:$PATH"
+export PATH="${PNPM_HOME}/bin:$HOME/.cargo/bin:$PATH"
 
 approve_and_run() {
   local description="$1"

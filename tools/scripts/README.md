@@ -6,7 +6,7 @@ This directory contains repository-level setup and maintenance scripts. Each scr
 
 Checks and, with approval, installs the pinned developer toolchains declared by the repository:
 
-- **pnpm** — exact version from the root `package.json` `packageManager` field. Uses pnpm's official installer and places the binary in `PNPM_HOME`.
+- **pnpm** — exact version from the root `package.json` `packageManager` field. Uses pnpm's official installer and places the binary in `PNPM_HOME/bin`.
 - **Rust** — exact toolchain from root `rust-toolchain.toml`, including `rustfmt` and `clippy`.
 - **Tauri system prerequisites** — checked only when `apps/desktop/src-tauri/Cargo.toml` exists. On Debian/Ubuntu, only missing Tauri 2 build packages are installed.
 - **Tauri CLI** — remains a desktop-app-local dependency (for example, `@tauri-apps/cli`). The script does not install a global Tauri CLI.
@@ -38,6 +38,7 @@ Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Deb
 ### Behavior and safety
 
 - Detects the installed version before installing and leaves correctly pinned tools untouched.
+- Open a new terminal after first-time installation so the shell PATH changes written by pnpm and rustup are loaded.
 - Uses repository pins rather than silently selecting whatever version is latest.
 - Prompts before making changes unless `--yes` is supplied.
 - Does not run a system-wide package upgrade.
