@@ -21,7 +21,7 @@
       <rect x="379" y="237" width="139" height="17" rx="8" fill="#60a5fa"><animate attributeName="width" values="116;158;116" dur="4.6s" repeatCount="indefinite"/></rect>
       <rect x="682" y="270" width="162" height="17" rx="8" fill="#a78bfa"><animate attributeName="width" values="142;188;142" dur="3.8s" repeatCount="indefinite"/></rect>
     </g>
-    <g fill="#a8bbcf" font-size="10"><text x="76" y="307">CPU budget</text><text x="76" y="323">Task concurrency</text><text x="379" y="307">CPU budget</text><text x="379" y="323">Task concurrency</text><text x="682" y="307">CPU budget</text><text x="682" y="323">Task concurrency</text></g>
+    <g fill="#a8bbcf" font-size="10"><text x="76" y="303">CPU budget</text><text x="76" y="319">Task concurrency</text><text x="76" y="335">Transfer budget</text><text x="379" y="303">CPU budget</text><text x="379" y="319">Task concurrency</text><text x="379" y="335">Transfer budget</text><text x="682" y="303">CPU budget</text><text x="682" y="319">Task concurrency</text><text x="682" y="335">Transfer budget</text></g>
     <rect x="42" y="359" width="876" height="42" rx="12" fill="#29364b" stroke="#e0a64b"/>
     <path d="M67 371l11 20H56z" fill="none" stroke="#f5c56d" stroke-width="2"/><path d="M67 377v6M67 386v1" stroke="#f5c56d" stroke-width="2" stroke-linecap="round"/>
     <text x="91" y="385" fill="#f8e5bd" font-size="12" font-weight="700">Safety limits override every profile</text><text x="470" y="385" fill="#b7c3d2" font-size="11">Thermal state · Battery · Memory reserve · Worker policy</text>
