@@ -1,0 +1,15 @@
+{
+  "name": "emra",
+  "version": "1.0.0",
+  "description": "**Elastic Memory and Resource Allocator**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "https://github.com/the-mindful-dude",
+  "license": "Apache 2.0"
+}
