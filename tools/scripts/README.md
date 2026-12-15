@@ -15,7 +15,16 @@ The script does **not** install frontend/application dependencies, run `pnpm ins
 
 ### Usage
 
-Run from any directory inside the checkout:
+Run from the repository root through pnpm, or invoke the script directly from any directory inside the checkout:
+
+~~~sh
+pnpm run deps:install
+pnpm run deps:install --yes
+pnpm run deps:check
+~~~
+
+Use the first command in an interactive terminal, the second in a non-interactive setup, and the third for verification.
+
 
 ~~~sh
 # Check and ask before installing missing prerequisites

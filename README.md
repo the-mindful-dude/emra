@@ -83,6 +83,7 @@ Install or verify the repository-level toolchains from the repository root:
 
 ~~~sh
 pnpm run deps:install
+pnpm run deps:install --yes  # non-interactive setup
 pnpm run deps:check
 ~~~
 

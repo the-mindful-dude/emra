@@ -1,0 +1,30 @@
+# JavaScript and TypeScript
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+.turbo/
+coverage/
+dist/
+
+# Rust / Cargo
+/target/
+**/target/
+
+# Gradle and Android
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Editors and operating systems
+.idea/
+.DS_Store
+Thumbs.db
