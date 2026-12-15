@@ -153,6 +153,15 @@ install_rust_components() {
 installed_pnpm_version() {
   local probe_dir version
   probe_dir="$(mktemp -d)"
+
+  # pnpm 12 resolves the packageManager pin from the current project and
+  # records that resolution in pnpm-lock.yaml. Probe a temporary copy so
+  # this check never creates or changes a lockfile in the checkout.
+  cp "$PACKAGE_JSON" "$probe_dir/package.json"
+  if [[ -f "$REPO_ROOT/.npmrc" ]]; then
+    cp "$REPO_ROOT/.npmrc" "$probe_dir/.npmrc"
+  fi
+
   if ! version="$(cd -- "$probe_dir" && pnpm --version 2>/dev/null)"; then
     rm -rf "$probe_dir"
     return 1
