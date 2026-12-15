@@ -1,3 +1,4 @@
+# JavaScript and TypeScript workspace packages only. Android remains Gradle-managed.
 packages:
   - "apps/desktop"
   - "packages/*"

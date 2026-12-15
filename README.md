@@ -14,7 +14,7 @@ The idea is straightforward: useful computing capacity is often idle on one devi
 
 EMRA is intended to be a **general-purpose resource manager for heterogeneous devices**. It is not limited to artificial intelligence, rendering, or one application category.
 
-A user connects supported devices on a trusted local network, chooses which devices may contribute resources, and runs a compatible workload. EMRA coordinates the work, assigns eligible tasks to available devices, monitors execution, and collects the results.
+Connect supported devices over a trusted local network, choose which devices may contribute resources, and run a compatible workload. EMRA coordinates the work, assigns eligible tasks to available devices, monitors execution, and collects the results.
 
 Potential workload categories include:
 
@@ -76,6 +76,29 @@ The companion applications are intended to make joining a cluster straightforwar
 EMRA is in early development. This repository establishes the product direction, licensing, and architectural decisions. The capabilities described here are **project goals**, not a claim that a production-ready cluster manager or the listed workload integrations are already available.
 
 The first implementation should prove the local fundamentals: device pairing, secure connectivity, resource reporting, task dispatch, execution, and result collection. More demanding forms of distributed execution will be added only where measurements show that they are useful.
+
+## Development setup
+
+Install or verify the repository-level toolchains from the repository root:
+
+~~~sh
+pnpm run deps:install
+pnpm run deps:check
+~~~
+
+The installer checks the versions pinned by the repository and does not install application dependencies. See [repository scripts](tools/scripts/README.md) for its scope and options.
+
+## Repository guide
+
+- [Desktop application](apps/desktop/README.md)
+- [Android client](apps/android-client/README.md)
+- [Shared React UI](packages/ui/README.md)
+- [Typed API client](packages/api-client/README.md)
+- [Frontend shared types](packages/shared-types/README.md)
+- [Rust crates](crates/README.md)
+- [Schemas and protocol definitions](schemas/README.md)
+
+These directories currently contain architecture guidance only. Their application and package implementations are intentionally deferred.
 
 ## Documentation
 

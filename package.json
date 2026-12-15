@@ -9,7 +9,8 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "deps:install": "bash tools/scripts/install-deps.sh",
+    "deps:check": "bash tools/scripts/install-deps.sh --check"
   },
   "keywords": [],
   "author": "https://github.com/the-mindful-dude",

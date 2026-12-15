@@ -31,11 +31,11 @@ A workload is submitted to a coordinator. Its adapter determines which tasks can
 
 The repository is a polyglot monorepo. It uses separate tools for separate ecosystems:
 
-- **pnpm workspaces and Turborepo** manage JavaScript and TypeScript packages and provide task orchestration for scripts exposed by workspace packages.
+- **pnpm workspaces** manage JavaScript and TypeScript dependencies, package linking, workspace filtering, and recursive package scripts.
 - **Cargo workspaces** manage Rust crates and their shared dependency resolution and build output.
 - **Gradle** manages the Android client, Kotlin plugins, Android SDK configuration, and Android dependencies.
 
-These systems are coordinated at repository level but are not collapsed into one package manager. The Android Gradle project is not a pnpm package, and Rust crates do not become Turborepo packages merely because they live in the same repository.
+These systems are coordinated at repository level but are not collapsed into one package manager. The Android Gradle project is not a pnpm package, and Rust crates do not become pnpm packages merely because they live in the same repository. A separate JavaScript task runner is deliberately deferred; pnpm already covers the current workspace's installation and script needs.
 
 The intended top-level layout is:
 
@@ -85,15 +85,25 @@ This is the intended structure, not a claim that all directories or packages alr
 
 An Architecture Decision Record captures a decision, its context, consequences, and circumstances that would justify revisiting it. Status indicates the agreed project direction; it does not mean implementation is complete.
 
-| ADR | Decision | Status |
-|---|---|---|
-| [0001 — Monorepo architecture](decisions/0001-monorepo-architecture.md) | One repository with pnpm/Turbo, Cargo, and Gradle boundaries | Accepted |
-| [0002 — Tauri desktop framework](decisions/0002-tauri-desktop-framework.md) | Tauri 2 with React and TypeScript | Accepted |
-| [0003 — Rust core engine](decisions/0003-rust-core-engine.md) | Rust for the shared engine and local service | Accepted |
-| [0004 — Android client](decisions/0004-android-kotlin-compose.md) | Kotlin and Jetpack Compose | Accepted |
-| [0005 — Local-first networking](decisions/0005-local-first-networking.md) | Local LAN coordination, QR bootstrap, authenticated device identity | Accepted |
-| [0006 — Workload adapters](decisions/0006-workload-adapter-architecture.md) | Adapter-defined workload planning and execution | Accepted |
-| [0007 — Resource allocation](decisions/0007-resource-allocation-model.md) | Policy-based allocation with hard safety constraints | Accepted |
+- [0001 — Monorepo architecture](decisions/0001-monorepo-architecture.md): pnpm, Cargo, and Gradle retain separate responsibilities. Turborepo is deferred.
+- [0002 — Tauri desktop framework](decisions/0002-tauri-desktop-framework.md): Tauri 2 with React and TypeScript.
+- [0003 — Rust core engine](decisions/0003-rust-core-engine.md): Rust for the shared engine and local service.
+- [0004 — Android client](decisions/0004-android-kotlin-compose.md): Kotlin and Jetpack Compose.
+- [0005 — Local-first networking](decisions/0005-local-first-networking.md): local LAN coordination, QR bootstrap, and authenticated device identity.
+- [0006 — Workload adapters](decisions/0006-workload-adapter-architecture.md): adapter-defined workload planning and execution.
+- [0007 — Resource allocation](decisions/0007-resource-allocation-model.md): policy-based allocation with hard safety constraints.
+
+## Directory guides
+
+Each planned application and shared boundary has a root README describing its responsibilities and integration rules. These directories currently contain documentation only; implementation is intentionally deferred:
+
+- [Desktop application](../../apps/desktop/README.md)
+- [Android client](../../apps/android-client/README.md)
+- [Shared UI](../../packages/ui/README.md)
+- [API client](../../packages/api-client/README.md)
+- [Shared types](../../packages/shared-types/README.md)
+- [Rust crates](../../crates/README.md)
+- [Schemas](../../schemas/README.md)
 
 ## Runtime boundaries
 
@@ -136,7 +146,6 @@ A decision should be revisited when evidence changes—for example, a framework 
 - [Tauri 2 documentation](https://v2.tauri.app/)
 - [Cargo workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html)
 - [pnpm workspaces](https://pnpm.io/workspaces)
-- [Turborepo documentation](https://turborepo.com/docs)
 - [Android Jetpack Compose](https://developer.android.com/compose)
 - [Android background work](https://developer.android.com/develop/background-work/background-tasks)
 - [Protocol Buffers language guide](https://protobuf.dev/programming-guides/proto3/)

@@ -17,11 +17,15 @@ The repository therefore needs a monorepo with explicit boundaries and independe
 Use one Git repository with these toolchain boundaries:
 
 1. **pnpm workspaces** for JavaScript and TypeScript packages.
-2. **Turborepo** for task orchestration and caching across the pnpm workspace.
-3. **Cargo workspaces** for Rust crates.
-4. **Gradle** for the Android client.
+2. **Cargo workspaces** for Rust crates.
+3. **Gradle** for Android and any future Kotlin Multiplatform build.
+4. **Tauri 2** for the desktop application host, with React and TypeScript for its interface.
 
-Turborepo is an orchestrator, not a replacement for Cargo or Gradle. Its package graph is based on the JavaScript workspace. Native tasks may be invoked through scripts, but they need explicit inputs, outputs, environment dependencies, and cache behavior. Until a native task is modelled correctly, its Turbo task should have caching disabled rather than risk reusing an invalid result. Remote caching is optional and is not required for local development or builds.
+Use pnpm for JavaScript dependency installation, workspace linking, package filtering, and recursive package scripts. Keep Cargo and Gradle responsible for their own dependencies, compilation, tests, and native outputs.
+
+**Do not add Turborepo to the initial repository.** It does not install dependencies or replace pnpm; it adds a task graph, parallel execution, filtering, and local/remote artifact caching on top of the package workspace. pnpm's workspace commands are sufficient while the JavaScript workspace has only a few planned packages and no implemented build graph. Reconsider Turbo when repeated package builds or tests have meaningful dependency ordering, CI is rebuilding unchanged outputs, or affected-package execution is measurably expensive. Add it only with real tasks and accurate input, output, and environment declarations.
+
+Do not wrap Cargo or Gradle tasks in a JavaScript task runner merely for a single top-level command. Their native build caches already exist. Add orchestration only when cross-tool dependency ordering or shared CI behavior has a demonstrated benefit.
 
 ### Proposed repository layout
 
@@ -71,7 +75,6 @@ Turborepo is an orchestrator, not a replacement for Cargo or Gradle. Its package
 ├── package.json
 ├── pnpm-workspace.yaml
 ├── pnpm-lock.yaml
-├── turbo.json
 └── rust-toolchain.toml
 ~~~
 
@@ -110,9 +113,9 @@ The root workspace owns the shared Cargo.lock and target directory. Common depen
 
 If an Android JNI or UniFFI library is introduced, it can be a Rust package with an explicit build and integration path. The Android project itself remains a Gradle project.
 
-### pnpm workspace and Turborepo
+### pnpm workspace and scripts
 
-The root pnpm-workspace.yaml should include the desktop frontend and shared TypeScript packages. The Android client is not a pnpm package.
+The root pnpm-workspace.yaml includes the desktop frontend and shared TypeScript packages. The Android client remains a standalone Gradle project and is not a pnpm package.
 
 ~~~yaml
 packages:
@@ -120,13 +123,16 @@ packages:
   - packages/*
 ~~~
 
-The root package.json should declare the package manager and provide convenient scripts. The desktop application owns its frontend dependencies. Shared TypeScript packages are linked with workspace dependencies.
+The root package.json pins pnpm and exposes repository-level setup commands. Each JavaScript package owns its dependencies and package scripts. Use pnpm filters to target one package and recursive commands when a task should run across workspace packages.
 
-Turborepo runs the task graph for the pnpm workspace, respects declared task dependencies, and can cache outputs when task inputs and outputs are correctly configured. A directory containing Cargo.toml is not automatically a Turborepo package.
+For the current scaffold, the root commands are limited to repository prerequisite setup:
 
-If Cargo or Gradle tasks are invoked through Turbo, expose them explicitly through scripts and define their input/output and environment behavior. Cargo already has incremental compilation and a build cache; avoid adding a second cache layer without a measured reason. Start with native build tasks uncached in Turbo unless their cache contract is correct.
+~~~sh
+pnpm run deps:install
+pnpm run deps:check
+~~~
 
-Turborepo's local task cache is sufficient for local development. Do not configure remote caching as a required service. A future remote cache, if adopted, must remain optional and must not become an application runtime dependency.
+Add task orchestration only after real package scripts and dependency relationships exist. Cargo and Gradle remain independently buildable and should not be routed through pnpm just to make the toolchain appear uniform.
 
 ### Android project
 
@@ -165,13 +171,13 @@ Generated source should carry a clear generated-file header and should not be ed
 - CI must install and cache multiple toolchains.
 - Dependency upgrades happen in separate ecosystems.
 - A monorepo does not remove the need for versioned network contracts or independent release artifacts.
-- Turbo caching of non-JavaScript tasks requires explicit modelling and should not be enabled casually.
+- Cross-tool build orchestration requires explicit modelling and should be added only when it removes measurable complexity.
 
 ## Alternatives considered
 
 - **Separate repositories:** stronger repository-level isolation, but more friction for coordinated protocol changes and refactors.
 - **One package manager for everything:** rejected because Cargo and Gradle provide native dependency and build behavior that should not be replaced by indirection.
-- **Turborepo as the only build system:** rejected because it does not replace Cargo or Gradle.
+- **Turborepo from the start:** deferred because there are no implemented workspace package tasks to orchestrate or cache. Reconsider when the JavaScript package graph and CI workload justify the additional tool.
 
 ## Revisit when
 
@@ -181,4 +187,3 @@ Revisit if the repository becomes difficult to operate, one application needs in
 
 - [Cargo workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html)
 - [pnpm workspaces](https://pnpm.io/workspaces)
-- [Turborepo documentation](https://turborepo.com/docs)
