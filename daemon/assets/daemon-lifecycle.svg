@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">EMRA-D process lifecycle</title>
+  <desc id="desc">The daemon validates its configuration, binds a loopback listener, serves health and status requests, then drains and exits cleanly when it receives Ctrl-C or SIGTERM.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.step{fill:#fff;stroke:#cbd5e1;stroke-width:2}.active{fill:#eff6ff;stroke:#2563eb;stroke-width:3}.stop{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.heading{fill:#0f172a;font:700 22px sans-serif}.label{fill:#0f172a;font:600 17px sans-serif}.small{fill:#475569;font:15px sans-serif}.line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="500" rx="24"/>
+  <text x="55" y="58" class="heading">Service lifecycle</text>
+  <rect class="step" x="55" y="145" width="190" height="130" rx="16"/>
+  <text x="150" y="190" text-anchor="middle" class="label">1 · Start</text>
+  <text x="150" y="222" text-anchor="middle" class="small">Launch binary</text>
+  <text x="150" y="247" text-anchor="middle" class="small">Load bind setting</text>
+  <path class="line" d="M245 210 H290"/>
+  <rect class="step" x="300" y="145" width="205" height="130" rx="16"/>
+  <text x="402" y="190" text-anchor="middle" class="label">2 · Validate</text>
+  <text x="402" y="222" text-anchor="middle" class="small">Parse socket address</text>
+  <text x="402" y="247" text-anchor="middle" class="small">Reject non-loopback</text>
+  <path class="line" d="M505 210 H550"/>
+  <rect class="active" x="560" y="145" width="210" height="130" rx="16"/>
+  <text x="665" y="190" text-anchor="middle" class="label">3 · Listen</text>
+  <text x="665" y="222" text-anchor="middle" class="small">Bind 127.0.0.1:4765</text>
+  <text x="665" y="247" text-anchor="middle" class="small">Expose v1 read API</text>
+  <path class="line" d="M770 210 H815"/>
+  <rect class="active" x="825" y="145" width="190" height="130" rx="16"/>
+  <text x="920" y="190" text-anchor="middle" class="label">4 · Serve</text>
+  <text x="920" y="222" text-anchor="middle" class="small">Health + status</text>
+  <text x="920" y="247" text-anchor="middle" class="small">Accept requests</text>
+  <path class="line" d="M920 275 V345 H790"/>
+  <rect class="stop" x="565" y="325" width="220" height="105" rx="16"/>
+  <text x="675" y="365" text-anchor="middle" class="label">5 · Drain</text>
+  <text x="675" y="395" text-anchor="middle" class="small">Ctrl-C / SIGTERM</text>
+  <path class="line" d="M565 378 H500"/>
+  <rect class="stop" x="300" y="325" width="190" height="105" rx="16"/>
+  <text x="395" y="365" text-anchor="middle" class="label">6 · Exit</text>
+  <text x="395" y="395" text-anchor="middle" class="small">Graceful shutdown</text>
+  <text x="55" y="465" class="small">A healthy listener confirms process availability only; it does not imply pairing, scheduling, or worker execution.</text>
+</svg>
