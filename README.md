@@ -65,33 +65,48 @@ EMRA does not turn the RAM of several phones into ordinary, low-latency system R
 
 ## EMRA Desktop and EMRA-D
 
-**EMRA Desktop** is the intended graphical control application for viewing the cluster, connecting devices, managing resource policies, and starting or monitoring workloads.
+**EMRA Desktop** is the operator-facing Tauri 2 + React application for viewing the cluster, connecting devices, managing resource policies, and starting or monitoring workloads. The Tauri host is a thin native shell; it is not the scheduler.
 
-**EMRA-D (EMRA Demon)** is the planned local background component that keeps cluster coordination and worker functions available outside the lifetime of the desktop window. It is a locally installed component, not a hosted cloud service.
+**EMRA-D (EMRA Demon)** is the Rust background service that owns local coordinator state independently of the desktop window. The initial daemon scaffold exposes loopback-only health and status endpoints. Pairing, scheduling, durable job state, worker execution, and LAN transport remain future implementation work.
 
 The companion applications are intended to make joining a cluster straightforward. The Android client is planned as a native application, with a desktop worker mode using the same platform capabilities as the desktop application where practical.
 
 ## Project status
 
-EMRA is in early development. This repository establishes the product direction, licensing, and architectural decisions. The capabilities described here are **project goals**, not a claim that a production-ready cluster manager or the listed workload integrations are already available.
+EMRA is in early development. This repository now contains a bootstrapped Tauri desktop shell and an initial EMRA-D service process. The daemon's current API is deliberately limited to health and status; it is not yet a production cluster manager. The broader capabilities and workload integrations described here remain project goals, not claims of completed functionality.
 
 The first implementation should prove the local fundamentals: device pairing, secure connectivity, resource reporting, task dispatch, execution, and result collection. More demanding forms of distributed execution will be added only where measurements show that they are useful.
 
 ## Development setup
 
-Install or verify the repository-level toolchains from the repository root:
+Install or verify repository toolchains from the repository root:
 
 ~~~sh
 pnpm run deps:install
-pnpm run deps:install --yes  # non-interactive setup
+pnpm install
 pnpm run deps:check
 ~~~
 
-The installer checks the versions pinned by the repository and does not install application dependencies. See [repository scripts](tools/scripts/README.md) for its scope and options.
+The prerequisite script checks pinned pnpm and Rust versions, Tauri system libraries, Node.js compatibility, and the project-local Tauri CLI. It does not replace pnpm's application dependency installation.
+
+Run the desktop shell:
+
+~~~sh
+pnpm run desktop:dev
+~~~
+
+Run the local daemon in a separate terminal:
+
+~~~sh
+cargo run -p emra-daemon
+~~~
+
+See [repository scripts](tools/scripts/README.md), [desktop application](apps/desktop/README.md), and [EMRA-D](daemon/README.md) for detailed setup and runtime boundaries.
 
 ## Repository guide
 
 - [Desktop application](apps/desktop/README.md)
+- [EMRA-D Rust daemon](daemon/README.md)
 - [Android client](apps/android-client/README.md)
 - [Shared React UI](packages/ui/README.md)
 - [Typed API client](packages/api-client/README.md)
@@ -99,14 +114,14 @@ The installer checks the versions pinned by the repository and does not install 
 - [Rust crates](crates/README.md)
 - [Schemas and protocol definitions](schemas/README.md)
 
-These directories currently contain architecture guidance only. Their application and package implementations are intentionally deferred.
+The desktop and daemon now have initial executable scaffolds. The remaining application and package directories currently contain architecture guidance only; their implementations are intentionally deferred.
 
 ## Documentation
 
 - [Architecture overview and decision records](docs/architecture/README.md)
 - [Monorepo architecture](docs/architecture/decisions/0001-monorepo-architecture.md)
 - [Desktop framework: Tauri 2](docs/architecture/decisions/0002-tauri-desktop-framework.md)
-- [Rust core engine](docs/architecture/decisions/0003-rust-core-engine.md)
+- [Rust core engine and EMRA-D](docs/architecture/decisions/0003-rust-core-engine.md)
 - [Android client: Kotlin and Jetpack Compose](docs/architecture/decisions/0004-android-kotlin-compose.md)
 - [Local-first networking](docs/architecture/decisions/0005-local-first-networking.md)
 - [Workload adapter architecture](docs/architecture/decisions/0006-workload-adapter-architecture.md)
