@@ -13,7 +13,7 @@
   <text x="595" y="140" text-anchor="middle" class="heading">Local machine</text>
   <rect class="inside" x="425" y="185" width="340" height="105" rx="15"/>
   <text x="595" y="225" text-anchor="middle" class="label">Desktop / local client</text>
-  <text x="595" y="255" text-anchor="middle" class="small">Trusted local process boundary</text>
+  <text x="595" y="255" text-anchor="middle" class="small">Same-host access only</text>
   <path class="line" d="M595 290 V340"/>
   <rect class="inside" x="425" y="350" width="340" height="82" rx="15"/>
   <text x="595" y="385" text-anchor="middle" class="label">EMRA-D loopback API</text>
