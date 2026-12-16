@@ -12,6 +12,7 @@ DRY_RUN=0
 ASSUME_YES=0
 MISSING=0
 ERRORS=0
+NODE_READY=0
 
 if [[ -t 1 ]]; then
   GREEN=$'\033[32m'; YELLOW=$'\033[33m'; RED=$'\033[31m'; BLUE=$'\033[34m'; RESET=$'\033[0m'
@@ -257,6 +258,7 @@ ensure_node_runtime() {
 
   if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); const supported = (major === 20 && minor >= 19) || (major >= 22 && (major > 22 || minor >= 12)); process.exit(supported ? 0 : 1);'; then
     ok "Node.js $(node --version)"
+    NODE_READY=1
   else
     warn "Node.js $(node --version) is too old for Vite 8."
     note 'Install Node.js 22.12+ (or 20.19+) from https://nodejs.org/en/download/, then rerun this script.'
@@ -269,7 +271,7 @@ install_workspace_dependencies() {
 }
 
 ensure_workspace_dependencies() {
-  if ! is_tauri_project || ! command -v node >/dev/null 2>&1; then
+  if ! is_tauri_project || (( ! NODE_READY )); then
     return
   fi
 
