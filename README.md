@@ -83,11 +83,10 @@ Install or verify repository toolchains from the repository root:
 
 ~~~sh
 pnpm run deps:install
-pnpm install
 pnpm run deps:check
 ~~~
 
-The prerequisite script checks pinned pnpm and Rust versions, Tauri system libraries, Node.js compatibility, and the project-local Tauri CLI. It does not replace pnpm's application dependency installation.
+The prerequisite script checks pinned pnpm and Rust versions, Tauri system libraries, Node.js compatibility, and installs the JavaScript workspace dependencies (including the project-local Tauri CLI) when needed.
 
 Run the desktop shell:
 
