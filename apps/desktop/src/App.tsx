@@ -1,49 +1,34 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
-
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <main className="app-shell">
+      <header className="app-header">
+        <div className="brand-mark" aria-hidden="true">E</div>
+        <div>
+          <p className="eyebrow">ELASTIC MEMORY &amp; RESOURCE ALLOCATOR</p>
+          <h1>EMRA Desktop</h1>
+        </div>
+        <span className="status-pill">
+          <span className="status-dot" />
+          Service not connected
+        </span>
+      </header>
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+      <section className="welcome-panel" aria-labelledby="welcome-title">
+        <p className="eyebrow">LOCAL COMPUTE, COORDINATED</p>
+        <h2 id="welcome-title">Your cluster control center</h2>
+        <p>
+          Connect to EMRA-D to inspect devices, manage resource policies, and
+          submit supported workloads. The desktop shell is ready; coordinator
+          integration is the next implementation step.
+        </p>
+      </section>
 
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
+      <footer className="app-footer">
+        <span>EMRA Desktop · 0.1.0</span>
+        <span>Local-first by design</span>
+      </footer>
     </main>
   );
 }
