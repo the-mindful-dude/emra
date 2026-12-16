@@ -10,9 +10,9 @@ Checks and, with approval, installs the pinned developer toolchains declared by 
 - **Rust** — exact toolchain from root `rust-toolchain.toml`, including `rustfmt` and `clippy`.
 - **Node.js** — checks the Tauri frontend's Vite 8 requirement (Node 20.19+ or 22.12+). Install Node.js from the official download page when it is missing or too old.
 - **Tauri system prerequisites** — checked only when `apps/desktop/src-tauri/Cargo.toml` exists. On Debian/Ubuntu, only missing Tauri 2 build packages are installed.
-- **Tauri CLI** — verifies the desktop-local `@tauri-apps/cli` after frontend dependencies are installed. The script does not install a global Tauri CLI.
+- **Frontend dependencies and Tauri CLI** — runs the root workspace's `pnpm install` when the desktop Vite or Tauri executables are missing. The CLI remains a desktop-local dependency; no global Tauri CLI is installed.
 
-The script does **not** install frontend/application dependencies, run `pnpm install`, automatically install Node.js, install Android SDKs, or modify dependency lockfiles. pnpm 12 is distributed as a standalone executable and does not itself require Node.js. Node.js is checked separately because Vite 8 requires it to build the Tauri frontend.
+The script checks Node.js but does not install it automatically. When Node.js is available and the desktop dependencies are missing, it runs `pnpm install`; this can update `pnpm-lock.yaml`, which you should review and commit. It does not install Android SDKs. pnpm 12 is distributed as a standalone executable and does not itself require Node.js.
 
 ### Usage
 
@@ -20,11 +20,10 @@ Run from the repository root through pnpm, or invoke the script directly from an
 
 ~~~sh
 pnpm run deps:install
-pnpm install
 pnpm run deps:check
 ~~~
 
-Run pnpm install after the prerequisite setup to install the desktop frontend and its local Tauri CLI. Use pnpm run deps:check to verify the resulting toolchain.
+The setup script installs the desktop frontend and its local Tauri CLI when they are not already present. Use pnpm run deps:check to verify the resulting toolchain.
 
 
 ~~~sh
@@ -52,9 +51,10 @@ Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Deb
 - Uses repository pins rather than silently selecting whatever version is latest.
 - Prompts before making changes unless `--yes` is supplied.
 - Runs pnpm installation and version probes from temporary directories outside the checkout, so they cannot create or alter repository lockfiles.
+- Runs pnpm install only when the desktop Vite or Tauri executables are missing; it may refresh the workspace lockfile.
 - Does not run a system-wide package upgrade.
 - Uses `sudo` only for applicable system package installation.
-- `--check` and `--dry-run` never install or modify tools.
+- `--check` and `--dry-run` never install or modify tools or workspace dependencies.
 - Reports skipped or unavailable prerequisites and exits non-zero when setup is incomplete.
 
 ## Adding a script
