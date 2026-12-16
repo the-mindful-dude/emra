@@ -50,7 +50,7 @@ Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Deb
 - Open a new terminal after first-time installation so the shell PATH changes written by pnpm and rustup are loaded.
 - Uses repository pins rather than silently selecting whatever version is latest.
 - Prompts before making changes unless `--yes` is supplied.
-- Runs pnpm installation and version probes from temporary directories outside the checkout, so they cannot create or alter repository lockfiles.
+- Runs pnpm's own installer and version probes from temporary directories outside the checkout. The separate workspace dependency installation runs from the repository root and may refresh pnpm-lock.yaml.
 - Runs pnpm install only when the desktop Vite or Tauri executables are missing; it may refresh the workspace lockfile.
 - Does not run a system-wide package upgrade.
 - Uses `sudo` only for applicable system package installation.
