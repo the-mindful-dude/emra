@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">EMRA-D loopback trust boundary</title>
+  <desc id="desc">Requests from processes on the same machine can reach the loopback-only daemon API. Requests from LAN peers and public interfaces cannot connect because non-loopback bind addresses are rejected. Remote access must wait for authentication and authorization.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.boundary{fill:#eff6ff;stroke:#2563eb;stroke-width:3}.inside{fill:#fff;stroke:#93c5fd;stroke-width:2}.outside{fill:#fff;stroke:#cbd5e1;stroke-width:2}.blocked{fill:#fff7ed;stroke:#ea580c;stroke-width:2}.heading{fill:#0f172a;font:700 22px sans-serif}.label{fill:#0f172a;font:600 18px sans-serif}.small{fill:#475569;font:15px sans-serif}.line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}.deny{stroke:#ea580c;stroke-width:3;fill:none;stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="560" rx="24"/>
+  <text x="55" y="58" class="heading">Current network exposure</text>
+  <rect class="boundary" x="360" y="100" width="470" height="365" rx="22"/>
+  <text x="595" y="140" text-anchor="middle" class="heading">Local machine</text>
+  <rect class="inside" x="425" y="185" width="340" height="105" rx="15"/>
+  <text x="595" y="225" text-anchor="middle" class="label">Desktop / local client</text>
+  <text x="595" y="255" text-anchor="middle" class="small">Trusted local process boundary</text>
+  <path class="line" d="M595 290 V340"/>
+  <rect class="inside" x="425" y="350" width="340" height="82" rx="15"/>
+  <text x="595" y="385" text-anchor="middle" class="label">EMRA-D loopback API</text>
+  <text x="595" y="412" text-anchor="middle" class="small">127.0.0.1:4765 / [::1]</text>
+  <rect class="outside" x="55" y="205" width="235" height="125" rx="16"/>
+  <text x="172" y="250" text-anchor="middle" class="label">LAN peer</text>
+  <text x="172" y="280" text-anchor="middle" class="small">Another device</text>
+  <path class="deny" d="M290 268 H350"/>
+  <path d="M328 250 L350 268 L328 286" fill="none" stroke="#ea580c" stroke-width="5"/>
+  <text x="172" y="365" text-anchor="middle" class="small">Blocked: no LAN listener</text>
+  <rect class="blocked" x="910" y="205" width="235" height="125" rx="16"/>
+  <text x="1027" y="250" text-anchor="middle" class="label">External interface</text>
+  <text x="1027" y="280" text-anchor="middle" class="small">0.0.0.0 / LAN IP</text>
+  <path class="deny" d="M850 268 H900"/>
+  <path d="M872 250 L850 268 L872 286" fill="none" stroke="#ea580c" stroke-width="5"/>
+  <text x="1027" y="365" text-anchor="middle" class="small">Rejected during bind validation</text>
+  <text x="55" y="500" class="small">Do not open remote access until device identity, authentication, authorization, and revocation are implemented.</text>
+</svg>
