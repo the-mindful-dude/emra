@@ -70,7 +70,7 @@ The health endpoint intentionally returns an empty 204 response. The status endp
   <img src="assets/loopback-trust-boundary.svg" alt="Only processes on the same host can reach the initial loopback listener; non-loopback bind addresses are rejected until authenticated device access is implemented." width="960">
 </p>
 
-The initial API is read-only and binds only to loopback. The daemon rejects 0.0.0.0, LAN interface addresses, and other non-loopback binds. This is a deliberate security constraint: the service does not yet implement device identity, pairing, authorization, or authenticated remote transport.
+The initial API is read-only and binds only to loopback. The daemon rejects 0.0.0.0, LAN interface addresses, and other non-loopback binds. This reduces network exposure; it does not authenticate local processes or make the host inherently trusted. The service does not yet implement device identity, pairing, authorization, or authenticated remote transport.
 
 Do not remove the loopback check to make another device connect. Implement authenticated device identity and authorization first, then introduce a separately configured LAN listener with explicit trust and firewall behavior. A private LAN is not an authentication mechanism.
 
