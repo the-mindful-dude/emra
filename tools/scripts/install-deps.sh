@@ -242,6 +242,28 @@ is_tauri_project() {
   [[ -f "$REPO_ROOT/apps/desktop/src-tauri/Cargo.toml" ]]
 }
 
+ensure_node_runtime() {
+  if ! is_tauri_project; then
+    return
+  fi
+
+  # Vite 8 (used by the Tauri frontend) supports Node 20.19+ or 22.12+.
+  if ! command -v node >/dev/null 2>&1; then
+    warn 'Node.js is required to install and build the Tauri frontend.'
+    note 'Install Node.js 22.12+ (or 20.19+) from https://nodejs.org/en/download/, then rerun this script.'
+    MISSING=1
+    return
+  fi
+
+  if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); const supported = (major === 20 && minor >= 19) || (major >= 22 && (major > 22 || minor >= 12)); process.exit(supported ? 0 : 1);'; then
+    ok "Node.js $(node --version)"
+  else
+    warn "Node.js $(node --version) is too old for Vite 8."
+    note 'Install Node.js 22.12+ (or 20.19+) from https://nodejs.org/en/download/, then rerun this script.'
+    MISSING=1
+  fi
+}
+
 missing_apt_packages() {
   local package
   local missing=()
@@ -296,17 +318,20 @@ ensure_tauri_prerequisites() {
       ;;
   esac
 
+  ensure_node_runtime
+
   if [[ -f "$REPO_ROOT/apps/desktop/package.json" ]] &&
      grep -q '"@tauri-apps/cli"' "$REPO_ROOT/apps/desktop/package.json"; then
     if [[ -x "$REPO_ROOT/apps/desktop/node_modules/.bin/tauri" ]]; then
       ok 'Project-local Tauri CLI'
       "$REPO_ROOT/apps/desktop/node_modules/.bin/tauri" --version
     else
-      note 'Tauri CLI is declared but not installed; run pnpm install from the repository root.'
+      note 'Install frontend dependencies and the project-local Tauri CLI with: pnpm install (from the repository root).'
       MISSING=1
     fi
   else
-    note 'Tauri CLI is not installed globally; add @tauri-apps/cli to the desktop app when that package is created.'
+    note 'Tauri CLI is not declared in apps/desktop/package.json.'
+    MISSING=1
   fi
 }
 
