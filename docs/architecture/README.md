@@ -37,12 +37,14 @@ The repository is a polyglot monorepo. It uses separate tools for separate ecosy
 
 These systems are coordinated at repository level but are not collapsed into one package manager. The Android Gradle project is not a pnpm package, and Rust crates do not become pnpm packages merely because they live in the same repository. A separate JavaScript task runner is deliberately deferred; pnpm already covers the current workspace's installation and script needs.
 
-The intended top-level layout is:
+The current top-level layout and planned module boundaries are:
 
 ~~~text
 apps/
   desktop/                 Tauri 2 + React + TypeScript
   android-client/          Kotlin + Jetpack Compose
+
+daemon/                   EMRA-D local coordinator executable
 
 crates/
   core/                    Shared domain types and rules
@@ -102,6 +104,7 @@ Each planned application and shared boundary has a root README describing its re
 - [Shared UI](../../packages/ui/README.md)
 - [API client](../../packages/api-client/README.md)
 - [Shared types](../../packages/shared-types/README.md)
+- [EMRA-D daemon](../../daemon/README.md)
 - [Rust crates](../../crates/README.md)
 - [Schemas](../../schemas/README.md)
 
@@ -110,7 +113,7 @@ Each planned application and shared boundary has a root README describing its re
 The platform has three principal runtime roles:
 
 - **Desktop application:** the operator-facing interface for cluster health, devices, policies, jobs, and results.
-- **EMRA-D (EMRA Demon):** the locally installed background service. On a coordinating computer it owns the local cluster control plane; desktop worker installations can operate in worker mode.
+- **EMRA-D (EMRA Demon):** the Rust local background service. Its initial executable exposes loopback-only health and status endpoints; coordinator persistence, pairing, scheduling, and worker execution remain future implementation work. See [daemon documentation](../../daemon/README.md).
 - **Android client:** a native companion application that pairs with a cluster and can host supported worker tasks under Android lifecycle and foreground-execution rules.
 
 The desktop UI is not the authoritative store of cluster state. The coordinator service owns active jobs, device sessions, resource reservations, and local configuration. Closing the UI must not implicitly discard an active job.
