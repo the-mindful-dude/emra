@@ -270,6 +270,32 @@ install_workspace_dependencies() {
   (cd -- "$REPO_ROOT" && pnpm install)
 }
 
+generate_cargo_lockfile() {
+  (cd -- "$REPO_ROOT" && cargo generate-lockfile)
+}
+
+ensure_cargo_lockfile() {
+  if [[ -f "$REPO_ROOT/Cargo.lock" ]]; then
+    ok 'Cargo workspace lockfile'
+    return
+  fi
+
+  if ! command -v cargo >/dev/null 2>&1; then
+    if (( CHECK_ONLY )); then
+      warn 'Cargo.lock is missing and Cargo is unavailable.'
+      MISSING=1
+    elif (( DRY_RUN )); then
+      note 'Would generate Cargo.lock after the Rust toolchain is available.'
+    else
+      error 'Cargo is unavailable; cannot generate the workspace lockfile.'
+      ERRORS=1
+    fi
+    return
+  fi
+
+  approve_and_run 'Cargo workspace lockfile (cargo generate-lockfile)' generate_cargo_lockfile
+}
+
 ensure_workspace_dependencies() {
   if ! is_tauri_project || (( ! NODE_READY )); then
     return
@@ -382,6 +408,7 @@ log "  Repository: $REPO_ROOT"
 
 ensure_pnpm
 ensure_rust
+ensure_cargo_lockfile
 ensure_tauri_prerequisites
 
 if (( ERRORS )); then
