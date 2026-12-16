@@ -1,11 +1,17 @@
 [workspace]
 resolver = "3"
-# Register crate and desktop-host members when their Cargo.toml files are created.
+members = [
+  "daemon",
+  "apps/desktop/src-tauri",
+]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+license = "Apache-2.0"
 
 [workspace.dependencies]
+axum = "0.8"
 serde = { version = "1", features = ["derive"] }
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync", "time"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync", "time", "signal"] }
