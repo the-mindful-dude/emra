@@ -30,7 +30,7 @@ usage() {
 Usage: tools/scripts/install-deps.sh [options]
 
 Check or install the repository-pinned developer toolchains.
-This script does not install app dependencies or run pnpm install.
+When the Tauri desktop project exists, this script also runs pnpm install after checking Node.js.
 
 Options:
   --check       Check only; exit non-zero when a required tool is missing.
@@ -287,7 +287,7 @@ ensure_workspace_dependencies() {
     if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
       ok 'Desktop frontend dependencies are installed.'
     else
-      error 'pnpm install completed but the desktop Vite/Tauri executables are still missing.'
+      error 'Desktop Vite/Tauri executables are still missing; review pnpm output and rerun setup.'
       ERRORS=1
     fi
   fi
