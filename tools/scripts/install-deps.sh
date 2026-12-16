@@ -264,6 +264,35 @@ ensure_node_runtime() {
   fi
 }
 
+install_workspace_dependencies() {
+  (cd -- "$REPO_ROOT" && pnpm install)
+}
+
+ensure_workspace_dependencies() {
+  if ! is_tauri_project || ! command -v node >/dev/null 2>&1; then
+    return
+  fi
+
+  local tauri_cli="$REPO_ROOT/apps/desktop/node_modules/.bin/tauri"
+  local vite_cli="$REPO_ROOT/apps/desktop/node_modules/.bin/vite"
+
+  if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
+    ok 'Desktop frontend dependencies and local Tauri CLI'
+    return
+  fi
+
+  approve_and_run 'JavaScript workspace dependencies (pnpm install)' install_workspace_dependencies
+
+  if (( ! CHECK_ONLY && ! DRY_RUN && ! ERRORS )); then
+    if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
+      ok 'Desktop frontend dependencies are installed.'
+    else
+      error 'pnpm install completed but the desktop Vite/Tauri executables are still missing.'
+      ERRORS=1
+    fi
+  fi
+}
+
 missing_apt_packages() {
   local package
   local missing=()
@@ -322,12 +351,9 @@ ensure_tauri_prerequisites() {
 
   if [[ -f "$REPO_ROOT/apps/desktop/package.json" ]] &&
      grep -q '"@tauri-apps/cli"' "$REPO_ROOT/apps/desktop/package.json"; then
+    ensure_workspace_dependencies
     if [[ -x "$REPO_ROOT/apps/desktop/node_modules/.bin/tauri" ]]; then
-      ok 'Project-local Tauri CLI'
       "$REPO_ROOT/apps/desktop/node_modules/.bin/tauri" --version
-    else
-      note 'Install frontend dependencies and the project-local Tauri CLI with: pnpm install (from the repository root).'
-      MISSING=1
     fi
   else
     note 'Tauri CLI is not declared in apps/desktop/package.json.'
