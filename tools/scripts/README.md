@@ -8,10 +8,11 @@ Checks and, with approval, installs the pinned developer toolchains declared by 
 
 - **pnpm** — exact version from the root `package.json` `packageManager` field. Uses pnpm's official installer and places the binary in `PNPM_HOME/bin`.
 - **Rust** — exact toolchain from root `rust-toolchain.toml`, including `rustfmt` and `clippy`.
+- **Node.js** — checks the Tauri frontend's Vite 8 requirement (Node 20.19+ or 22.12+). Install Node.js from the official download page when it is missing or too old.
 - **Tauri system prerequisites** — checked only when `apps/desktop/src-tauri/Cargo.toml` exists. On Debian/Ubuntu, only missing Tauri 2 build packages are installed.
-- **Tauri CLI** — remains a desktop-app-local dependency (for example, `@tauri-apps/cli`). The script does not install a global Tauri CLI.
+- **Tauri CLI** — verifies the desktop-local `@tauri-apps/cli` after frontend dependencies are installed. The script does not install a global Tauri CLI.
 
-The script does **not** install frontend/application dependencies, run `pnpm install`, install Node.js, install Android SDKs, or modify dependency lockfiles. pnpm 12 is distributed as a standalone executable and does not itself require Node.js.
+The script does **not** install frontend/application dependencies, run `pnpm install`, automatically install Node.js, install Android SDKs, or modify dependency lockfiles. pnpm 12 is distributed as a standalone executable and does not itself require Node.js. Node.js is checked separately because Vite 8 requires it to build the Tauri frontend.
 
 ### Usage
 
@@ -19,11 +20,11 @@ Run from the repository root through pnpm, or invoke the script directly from an
 
 ~~~sh
 pnpm run deps:install
-pnpm run deps:install --yes
+pnpm install
 pnpm run deps:check
 ~~~
 
-Use the first command in an interactive terminal, the second in a non-interactive setup, and the third for verification.
+Run pnpm install after the prerequisite setup to install the desktop frontend and its local Tauri CLI. Use pnpm run deps:check to verify the resulting toolchain.
 
 
 ~~~sh
@@ -42,7 +43,7 @@ tools/scripts/install-deps.sh --dry-run
 tools/scripts/install-deps.sh --help
 ~~~
 
-Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Debian/Ubuntu Tauri libraries are installed automatically when applicable; other Linux distributions should follow the current [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Debian/Ubuntu Tauri libraries are installed automatically when applicable; other Linux distributions should follow the current [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Node.js must be installed separately from [nodejs.org](https://nodejs.org/en/download/).
 
 ### Behavior and safety
 
