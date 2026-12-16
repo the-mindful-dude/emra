@@ -28,7 +28,9 @@ async fn main() {
 }
 
 async fn run() -> Result<(), Box<dyn Error>> {
-    let bind_address = configured_bind_address().map_err(|error| {\n        std::io::Error::new(std::io::ErrorKind::InvalidInput, error)\n    })?;
+    let bind_address = configured_bind_address().map_err(|error| {
+        std::io::Error::new(std::io::ErrorKind::InvalidInput, error)
+    })?;
     let listener = TcpListener::bind(bind_address).await?;
     let local_address = listener.local_addr()?;
     let started_at = Arc::new(Instant::now());
