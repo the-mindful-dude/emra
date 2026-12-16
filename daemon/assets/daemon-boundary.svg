@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">EMRA daemon runtime boundary</title>
+  <desc id="desc">Desktop and local client applications use a loopback control API exposed by EMRA-D. The daemon owns coordinator state and communicates with worker agents over authenticated local network sessions in the target architecture.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.daemon{fill:#eff6ff;stroke:#2563eb;stroke-width:3}.worker{fill:#f0fdf4;stroke:#16a34a;stroke-width:2}.muted{fill:#64748b;font:16px sans-serif}.heading{fill:#0f172a;font:700 22px sans-serif}.label{fill:#0f172a;font:600 18px sans-serif}.small{fill:#334155;font:15px sans-serif}.line{stroke:#64748b;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="690" rx="24"/>
+  <text x="60" y="62" class="heading">Application processes</text>
+  <rect class="panel" x="60" y="100" width="260" height="118" rx="16"/>
+  <text x="190" y="145" text-anchor="middle" class="label">EMRA Desktop</text>
+  <text x="190" y="178" text-anchor="middle" class="small">React UI + thin Tauri host</text>
+  <rect class="panel" x="350" y="100" width="260" height="118" rx="16"/>
+  <text x="480" y="145" text-anchor="middle" class="label">Local client</text>
+  <text x="480" y="178" text-anchor="middle" class="small">Typed API consumer</text>
+  <path class="line" d="M190 218 V285 H410 V340"/>
+  <path class="line" d="M480 218 V340"/>
+  <text x="60" y="310" class="muted">Same-host control requests · loopback HTTP</text>
+  <rect class="daemon" x="270" y="340" width="420" height="230" rx="20"/>
+  <text x="480" y="382" text-anchor="middle" class="heading">EMRA-D</text>
+  <text x="480" y="415" text-anchor="middle" class="small">Local coordinator service</text>
+  <rect x="300" y="445" width="165" height="82" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="382" y="477" text-anchor="middle" class="label">Control API</text>
+  <text x="382" y="503" text-anchor="middle" class="small">Identity · jobs · state</text>
+  <rect x="495" y="445" width="165" height="82" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="577" y="477" text-anchor="middle" class="label">Core services</text>
+  <text x="577" y="503" text-anchor="middle" class="small">Policy · scheduler</text>
+  <path class="line" d="M690 455 H820"/>
+  <rect class="worker" x="840" y="365" width="290" height="170" rx="18"/>
+  <text x="985" y="407" text-anchor="middle" class="label">Worker agents</text>
+  <text x="985" y="440" text-anchor="middle" class="small">Desktop / Android capabilities</text>
+  <text x="985" y="470" text-anchor="middle" class="small">Adapter-controlled task execution</text>
+  <text x="985" y="500" text-anchor="middle" class="small">Authenticated LAN sessions</text>
+  <text x="60" y="625" class="muted">Target architecture: worker connectivity is not enabled by this initial loopback-only daemon scaffold.</text>
+</svg>
