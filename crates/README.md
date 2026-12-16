@@ -43,11 +43,11 @@ The root Cargo.toml is the workspace manifest. When a crate is created:
 4. Declare shared dependency versions under [workspace.dependencies] when there is a clear reason.
 5. Keep the root Cargo.lock and target directory at the workspace root.
 
-The root workspace is intentionally empty until actual members exist. The Android Gradle project is not a Cargo member. A Rust library used by Android through JNI or UniFFI may be a Cargo member, but the Android application remains Gradle-managed.
+The root workspace already contains the daemon and desktop host; this directory remains reserved for reusable engine libraries. The Android Gradle project is not a Cargo member. A Rust library used by Android through JNI or UniFFI may be a Cargo member, but the Android application remains Gradle-managed.
 
 ## Build and validation
 
-After crates have been added, use the root workspace commands:
+Use the root workspace commands to validate the daemon, desktop host, and any crates added here:
 
 ~~~sh
 cargo check --workspace
