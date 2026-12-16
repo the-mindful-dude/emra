@@ -3,16 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.29.0",
-  "description": "**Elastic Memory and Resource Allocator**",
+  "description": "Elastic Memory and Resource Allocator",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "deps:install": "bash tools/scripts/install-deps.sh",
-    "deps:check": "bash tools/scripts/install-deps.sh --check"
+    "deps:check": "bash tools/scripts/install-deps.sh --check",
+    "desktop:dev": "pnpm --filter desktop tauri:dev",
+    "desktop:build": "pnpm --filter desktop tauri:build",
+    "daemon:run": "cargo run -p emra-daemon",
+    "daemon:check": "cargo check -p emra-daemon"
   },
   "keywords": [],
   "author": "https://github.com/the-mindful-dude",
-  "license": "Apache 2.0"
+  "license": "Apache-2.0"
 }
