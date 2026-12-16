@@ -34,11 +34,11 @@ This is a target boundary, not a requirement to create every crate before it has
 
 ## EMRA-D (EMRA Demon)
 
-EMRA-D is the planned local background service. It is installed and runs on the coordinating desktop, and the same service family can operate in worker mode on supported desktop nodes.
+EMRA-D is the local background service. The initial daemon executable is registered in the root Cargo workspace and currently exposes read-only health and status endpoints on loopback. It is an architectural foundation, not a completed coordinator: pairing, persistence, scheduling, workload execution, and LAN transport remain unimplemented. The service is intended to run independently of the desktop window on the coordinating computer.
 
-The coordinator instance owns the local control plane: paired-device identity, active sessions, job records, resource policy, and scheduling decisions. A worker instance advertises its capabilities and executes only work assigned to it.
+The target coordinator instance owns the local control plane: paired-device identity, active sessions, job records, resource policy, and scheduling decisions. The current scaffold does not yet implement these capabilities. A worker instance advertises its capabilities and executes only work assigned to it.
 
-The desktop GUI is a client of this service. It may start, stop, or attach to the service through an OS-appropriate mechanism, but cluster state must not exist only in the GUI process. The service should support startup behavior selected by the user and should shut down cleanly when asked.
+The desktop GUI is a client of this service. It may start, stop, or attach to the service through an OS-appropriate mechanism, but cluster state must not exist only in the GUI process. The current process handles Ctrl-C and SIGTERM with graceful HTTP server shutdown. Platform service installation, automatic startup, restart policy, and user-selected startup behavior remain future work.
 
 On Android, the worker is hosted by the native Android client and follows Android lifecycle rules. It is not a separate Unix-style daemon.
 
