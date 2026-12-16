@@ -57,7 +57,7 @@ Use typed frontend services rather than invoking Tauri commands throughout the c
 
 The frontend should communicate with the local coordinator through a versioned, authenticated interface. Tauri IPC may bridge browser-side code to native capabilities, but it must not become a second, undocumented cluster protocol.
 
-The current Tauri capability grants only core defaults and the opener plugin. Keep permissions narrow. The Content Security Policy is configured in tauri.conf.json; add an origin only when a concrete feature requires it.
+The current Tauri capability grants only core defaults. Add plugin permissions only when a concrete feature requires them. Keep permissions narrow. The Content Security Policy is configured in tauri.conf.json; add an origin only when a concrete feature requires it.
 
 ## Development workflow
 
