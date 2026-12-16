@@ -8,11 +8,12 @@ Checks and, with approval, installs the pinned developer toolchains declared by 
 
 - **pnpm** — exact version from the root `package.json` `packageManager` field. Uses pnpm's official installer and places the binary in `PNPM_HOME/bin`.
 - **Rust** — exact toolchain from root `rust-toolchain.toml`, including `rustfmt` and `clippy`.
+- **Cargo workspace lockfile** — runs `cargo generate-lockfile` when the root Cargo.lock is missing.
 - **Node.js** — checks the Tauri frontend's Vite 8 requirement (Node 20.19+ or 22.12+). Install Node.js from the official download page when it is missing or too old.
 - **Tauri system prerequisites** — checked only when `apps/desktop/src-tauri/Cargo.toml` exists. On Debian/Ubuntu, only missing Tauri 2 build packages are installed.
 - **Frontend dependencies and Tauri CLI** — runs the root workspace's `pnpm install` when the desktop Vite or Tauri executables are missing. The CLI remains a desktop-local dependency; no global Tauri CLI is installed.
 
-The script checks Node.js but does not install it automatically. When Node.js is available and the desktop dependencies are missing, it runs `pnpm install`; this can update `pnpm-lock.yaml`, which you should review and commit. It does not install Android SDKs. pnpm 12 is distributed as a standalone executable and does not itself require Node.js.
+The script generates Cargo.lock when it is missing. It checks Node.js but does not install it automatically. When Node.js is available and the desktop dependencies are missing, it runs `pnpm install`; this can update `pnpm-lock.yaml`. Review and commit both generated lockfiles. It does not install Android SDKs. pnpm 12 is distributed as a standalone executable and does not itself require Node.js.
 
 ### Usage
 
@@ -51,7 +52,8 @@ Supported hosts are Linux and macOS. On Windows, run the script inside WSL2. Deb
 - Uses repository pins rather than silently selecting whatever version is latest.
 - Prompts before making changes unless `--yes` is supplied.
 - Runs pnpm's own installer and version probes from temporary directories outside the checkout. The separate workspace dependency installation runs from the repository root and may refresh pnpm-lock.yaml.
-- Runs pnpm install only when the desktop Vite or Tauri executables are missing; it may refresh the workspace lockfile.
+- Generates Cargo.lock only when it is missing.
+- Runs pnpm install only when the desktop Vite or Tauri executables are missing; it may refresh pnpm-lock.yaml.
 - Does not run a system-wide package upgrade.
 - Uses `sudo` only for applicable system package installation.
 - `--check` and `--dry-run` never install or modify tools or workspace dependencies.
