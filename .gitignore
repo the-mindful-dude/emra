@@ -1,5 +1,7 @@
 # JavaScript and TypeScript
 node_modules/
+.next/
+apps/desktop/out/
 .pnpm-store/
 .pnpm-debug.log*
 .turbo/
