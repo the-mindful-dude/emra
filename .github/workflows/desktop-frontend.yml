@@ -53,8 +53,16 @@ jobs:
           test -s apps/desktop/out/index.html
           test -d apps/desktop/out/_next/static
 
+      - name: Install Tauri Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libwebkit2gtk-4.1-dev
+
       - name: Validate Tauri configuration
         run: pnpm --filter desktop exec tauri info
+
+      - name: Check the Tauri Rust host
+        run: cargo check -p emra-desktop-host
 
       - name: Verify the regenerated lockfile
         run: pnpm install --frozen-lockfile
