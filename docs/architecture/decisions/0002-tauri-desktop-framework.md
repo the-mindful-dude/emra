@@ -14,10 +14,10 @@ The framework should preserve frontend productivity while providing a native app
 
 ## Decision
 
-Use **Tauri 2 with React and TypeScript** for EMRA Desktop.
+Use **Tauri 2 with Next.js 16, React, and TypeScript** for EMRA Desktop.
 
-- React and TypeScript implement the interface.
-- Vite provides the frontend development and build pipeline.
+- Next.js App Router, React, and TypeScript implement the interface.
+- Next.js 16 with the App Router provides the React application, routing, development server, and static build. The desktop build uses `output: "export"`; Tauri bundles the generated `out/` directory and does not ship a Next.js server.
 - The Tauri Rust host provides the native application shell, narrowly scoped commands, lifecycle integration, and approved native capabilities.
 - The desktop application communicates with the local coordinator service through a local authenticated interface.
 - Shared React components may live in packages/ui when there is a real second consumer.
@@ -86,7 +86,7 @@ Tauri capabilities and plugin permissions must be granted explicitly and only to
 
 ### Benefits
 
-- Preserves the React and TypeScript development workflow.
+- Preserves the React and TypeScript development workflow, with file-system routing and static rendering from Next.js.
 - Shares the desktop frontend across Windows, macOS, and Linux.
 - Provides a Rust native integration layer aligned with the wider project.
 - Produces native desktop packages without shipping a complete Chromium distribution.
@@ -110,8 +110,15 @@ Tauri capabilities and plugin permissions must be granted explicitly and only to
 
 Revisit if Tauri's system webview differences prevent a required UI capability, a target OS cannot be supported reliably, or native integration costs outweigh the benefits. Evaluate with tested prototypes, packaging results, and actual resource use rather than framework preference.
 
+## Static frontend constraints
+
+The packaged desktop frontend is a static export. Runtime Next.js server features are not available inside the Tauri bundle: do not depend on Server Actions, request-time cookies or headers, middleware/proxy, ISR, rewrites, redirects, or request-dependent Route Handlers. Generate dynamic routes at build time. Fetch live cluster state from the local daemon after the application starts, not during static generation. Keep the production Content Security Policy restrictive and use Tauri's separate `devCsp` for the local Next.js development server.
+
 ## References
 
+- [Next.js App Router](https://nextjs.org/docs/app)
+- [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports)
+- [Tauri Next.js integration](https://v2.tauri.app/start/frontend/nextjs/)
 - [Tauri 2](https://v2.tauri.app/)
 - [Calling Rust from the frontend](https://v2.tauri.app/develop/calling-rust/)
 - [Calling the frontend from Rust](https://v2.tauri.app/develop/calling-frontend/)
