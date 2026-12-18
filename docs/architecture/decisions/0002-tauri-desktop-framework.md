@@ -16,7 +16,6 @@ The framework should preserve frontend productivity while providing a native app
 
 Use **Tauri 2 with Next.js 16, React, and TypeScript** for EMRA Desktop.
 
-- Next.js App Router, React, and TypeScript implement the interface.
 - Next.js 16 with the App Router provides the React application, routing, development server, and static build. The desktop build uses `output: "export"`; Tauri bundles the generated `out/` directory and does not ship a Next.js server.
 - The Tauri Rust host provides the native application shell, narrowly scoped commands, lifecycle integration, and approved native capabilities.
 - The desktop application communicates with the local coordinator service through a local authenticated interface.
