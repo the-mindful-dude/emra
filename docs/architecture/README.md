@@ -41,7 +41,7 @@ The current top-level layout and planned module boundaries are:
 
 ~~~text
 apps/
-  desktop/                 Tauri 2 + React + TypeScript
+  desktop/                 Tauri 2 + Next.js + React + TypeScript
   android-client/          Kotlin + Jetpack Compose
 
 daemon/                   EMRA-D local coordinator executable
