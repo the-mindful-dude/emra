@@ -312,7 +312,7 @@ ensure_workspace_dependencies() {
   approve_and_run 'JavaScript workspace dependencies (pnpm install)' install_workspace_dependencies
 
   if (( ! CHECK_ONLY && ! DRY_RUN && ! ERRORS )); then
-    if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
+    if [[ -x "$tauri_cli" && -x "$next_cli" ]]; then
       ok 'Desktop frontend dependencies are installed.'
     else
       error 'Desktop Next.js/Tauri executables are still missing; review pnpm output and rerun setup.'
