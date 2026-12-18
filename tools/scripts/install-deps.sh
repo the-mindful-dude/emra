@@ -248,20 +248,20 @@ ensure_node_runtime() {
     return
   fi
 
-  # Vite 8 (used by the Tauri frontend) supports Node 20.19+ or 22.12+.
+  # Next.js 16 requires Node.js 20.9.0 or newer.
   if ! command -v node >/dev/null 2>&1; then
     warn 'Node.js is required to install and build the Tauri frontend.'
-    note 'Install Node.js 22.12+ (or 20.19+) from https://nodejs.org/en/download/, then rerun this script.'
+    note 'Install Node.js 20.9.0 or newer from https://nodejs.org/en/download/, then rerun this script.'
     MISSING=1
     return
   fi
 
-  if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); const supported = (major === 20 && minor >= 19) || (major >= 22 && (major > 22 || minor >= 12)); process.exit(supported ? 0 : 1);'; then
+  if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); const supported = major > 20 || (major === 20 && minor >= 9); process.exit(supported ? 0 : 1);'; then
     ok "Node.js $(node --version)"
     NODE_READY=1
   else
-    warn "Node.js $(node --version) is too old for Vite 8."
-    note 'Install Node.js 22.12+ (or 20.19+) from https://nodejs.org/en/download/, then rerun this script.'
+    warn "Node.js $(node --version) is too old for Next.js 16."
+    note 'Install Node.js 20.9.0 or newer from https://nodejs.org/en/download/, then rerun this script.'
     MISSING=1
   fi
 }
@@ -302,9 +302,9 @@ ensure_workspace_dependencies() {
   fi
 
   local tauri_cli="$REPO_ROOT/apps/desktop/node_modules/.bin/tauri"
-  local vite_cli="$REPO_ROOT/apps/desktop/node_modules/.bin/vite"
+  local next_cli="$REPO_ROOT/apps/desktop/node_modules/.bin/next"
 
-  if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
+  if [[ -x "$tauri_cli" && -x "$next_cli" ]]; then
     ok 'Desktop frontend dependencies and local Tauri CLI'
     return
   fi
@@ -315,7 +315,7 @@ ensure_workspace_dependencies() {
     if [[ -x "$tauri_cli" && -x "$vite_cli" ]]; then
       ok 'Desktop frontend dependencies are installed.'
     else
-      error 'Desktop Vite/Tauri executables are still missing; review pnpm output and rerun setup.'
+      error 'Desktop Next.js/Tauri executables are still missing; review pnpm output and rerun setup.'
       ERRORS=1
     fi
   fi
