@@ -1,7 +1,7 @@
 # ADR 0002: Tauri 2 for the desktop application
 
 - **Status:** Accepted
-- **Date:** 2026-12-14
+- **Date:** 2026-12-18
 - **Scope:** EMRA Desktop on Windows, macOS, and Linux
 
 ## Context
