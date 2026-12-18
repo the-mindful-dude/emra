@@ -53,7 +53,7 @@ apps/desktop/
 
 The integration deliberately uses two modes:
 
-- **Development:** tauri dev runs next dev on http://localhost:3000. The Tauri webview loads that URL. TAURI_DEV_HOST can be set when the webview must load development assets from a specific host address.
+- **Development:** tauri dev runs next dev on http://127.0.0.1:3000. The Tauri webview loads that URL. TAURI_DEV_HOST can be set when the webview must load development assets from a specific host address.
 - **Production:** next build creates a static site in apps/desktop/out. Tauri bundles that directory as its frontend assets. No Next.js Node server is needed at runtime.
 
 next.config.ts sets output: "export" and images.unoptimized: true. The default Next.js image optimizer requires a server and is therefore disabled for the packaged desktop app.
