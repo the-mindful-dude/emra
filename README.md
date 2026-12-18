@@ -65,7 +65,7 @@ EMRA does not turn the RAM of several phones into ordinary, low-latency system R
 
 ## EMRA Desktop and EMRA-D
 
-**EMRA Desktop** is the operator-facing Tauri 2 + React application for viewing the cluster, connecting devices, managing resource policies, and starting or monitoring workloads. The Tauri host is a thin native shell; it is not the scheduler.
+**EMRA Desktop** is the operator-facing Tauri 2 + Next.js + React application for viewing the cluster, connecting devices, managing resource policies, and starting or monitoring workloads. The Tauri host is a thin native shell; it is not the scheduler.
 
 **EMRA-D (EMRA Demon)** is the Rust background service that owns local coordinator state independently of the desktop window. The initial daemon scaffold exposes loopback-only health and status endpoints. Pairing, scheduling, durable job state, worker execution, and LAN transport remain future implementation work.
 
@@ -86,7 +86,7 @@ pnpm run deps:install
 pnpm run deps:check
 ~~~
 
-The prerequisite script checks pinned pnpm and Rust versions, Tauri system libraries, Node.js compatibility, and installs the JavaScript workspace dependencies (including the project-local Tauri CLI) when needed.
+The prerequisite script checks pinned pnpm and Rust versions, Tauri system libraries, Node.js 20.9+ compatibility, and installs the JavaScript workspace dependencies (including the project-local Tauri CLI) when needed.
 
 Run the desktop shell:
 
@@ -113,7 +113,7 @@ See [repository scripts](tools/scripts/README.md), [desktop application](apps/de
 - [Rust crates](crates/README.md)
 - [Schemas and protocol definitions](schemas/README.md)
 
-The desktop and daemon now have initial executable scaffolds. The remaining application and package directories currently contain architecture guidance only; their implementations are intentionally deferred.
+The desktop frontend now uses Next.js static export inside the Tauri shell, and the daemon has an initial executable scaffold. The remaining application and package directories currently contain architecture guidance only; their implementations are intentionally deferred.
 
 ## Documentation
 
