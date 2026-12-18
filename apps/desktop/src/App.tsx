@@ -1,6 +1,34 @@
 import "./App.css";
+import {useEffect, useState} from "react";
 
 function App() {
+    const [connected, setConnected] = useState(false)
+
+    const connect = async () => {
+
+        try {
+            const response = await fetch(" http://127.0.0.1:4765")
+
+            const data = await response.json()
+
+            console.log(`Daemon Response: ${data}`)
+
+            if (data?.state === "ready"){
+                setConnected(true);
+                return;
+            }
+
+            setConnected(false)
+        }catch (e: any) {
+            console.log(e?.message)
+            setConnected(false);
+        }
+    }
+
+    useEffect(() => {
+        connect()
+    }, [setConnected]);
+
   return (
     <main className="app-shell">
       <header className="app-header">
@@ -11,13 +39,13 @@ function App() {
         </div>
         <span className="status-pill">
           <span className="status-dot" />
-          Service not connected
+            {connected ? "Service connected" : " Service not connected"}
         </span>
       </header>
 
       <section className="welcome-panel" aria-labelledby="welcome-title">
         <p className="eyebrow">LOCAL COMPUTE, COORDINATED</p>
-        <h2 id="welcome-title">Your cluster control center</h2>
+        <h2 id="welcome-title">Your cluster control center.</h2>
         <p>
           Connect to EMRA-D to inspect devices, manage resource policies, and
           submit supported workloads. The desktop shell is ready; coordinator
