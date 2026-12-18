@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   // Next.js emits absolute asset URLs in development so the Tauri webview
   // can load chunks from its development server.
-  assetPrefix: isProduction ? undefined : "http://localhost:3000",
+  assetPrefix: isProduction ? undefined : "http://127.0.0.1:3000",
   poweredByHeader: false,
 };
 
