@@ -14,7 +14,9 @@
     "desktop:dev": "pnpm --filter desktop tauri:dev",
     "desktop:build": "pnpm --filter desktop tauri:build",
     "daemon:run": "cargo run -p emra-daemon",
-    "daemon:check": "cargo check -p emra-daemon"
+    "daemon:check": "cargo check -p emra-daemon",
+    "desktop:web:dev": "pnpm --filter desktop dev",
+    "desktop:web:build": "pnpm --filter desktop build"
   },
   "keywords": [],
   "author": "https://github.com/the-mindful-dude",
