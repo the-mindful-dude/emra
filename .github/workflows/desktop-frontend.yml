@@ -48,6 +48,14 @@ jobs:
       - name: Build Next.js static export
         run: pnpm --filter desktop build
 
+      - name: Verify static export assets
+        run: |
+          test -s apps/desktop/out/index.html
+          test -d apps/desktop/out/_next/static
+
+      - name: Validate Tauri configuration
+        run: pnpm --filter desktop exec tauri info
+
       - name: Verify the regenerated lockfile
         run: pnpm install --frozen-lockfile
 
